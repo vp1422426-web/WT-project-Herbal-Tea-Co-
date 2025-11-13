@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Order Confirmation</title><link rel="stylesheet" href="assets/css/style.css"/></head><body>
+<header class="header">
+  <div class="container top">
+    <div class="brand">
+      <div class="logo-svg" aria-hidden="true">
+        <!-- SVG logo -->
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="24" rx="6" fill="white" opacity="0.06"/>
+          <path d="M6 14c1.5-3 5-4 8-4" stroke="white" stroke-opacity="0.9" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="12" cy="8" r="3" fill="white" opacity="0.9"/>
+        </svg>
+      </div>
+      Herbal Tea & Co
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="cart.html">Cart <span class="cart-count">0</span></a>
+      <a href="login.html" class="cta">Login</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h2>Order Confirmation</h2>
+  <div class="card">
+    <div id="order-result">Loading order...</div>
+    <div style="margin-top:12px"><a class="btn" href="index.html">Continue shopping</a></div>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', ()=>{
+  const raw = sessionStorage.getItem('last_order');
+  const el = document.getElementById('order-result');
+  if(!raw){ el.innerHTML = '<p class="muted">No recent order found.</p>'; return; }
+  const order = JSON.parse(raw);
+  el.innerHTML = `<p>Thank you, <strong>${order.name}</strong> — your order <strong>${order.id}</strong> has been placed.</p>
+  <p>Items: <ul>${order.items.map(i=>`<li>${i.name} x ${i.qty}</li>`).join('')}</ul></p>
+  <p><strong>Total:</strong> ₹${order.total}</p>`;
+  sessionStorage.removeItem('last_order');
+});
+</script>
+
+<footer class="footer">
+  <div class="container">
+    <div style="max-width:900px;margin:0 auto">
+      <strong>Herbal Tea & Co</strong> — Handcrafted organic blends made with care. <br/>
+      © 2025 Herbal Tea & Co — All rights reserved.
+    </div>
+  </div>
+</footer>
+</body></html>

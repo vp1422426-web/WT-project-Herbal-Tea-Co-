@@ -1,0 +1,165 @@
+body {
+    margin: 0;
+    font-family: 'italic';
+    background: #f0f2f5;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    background: #131313;
+    padding-top: 30px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+}
+
+.brand {
+    font-size: 24px;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+.sidebar a {
+    display: block;
+    padding: 16px;
+    color: #bbb;
+    text-decoration: none;
+    margin: 5px 12px;
+    border-radius: 8px;
+}
+
+.sidebar a:hover {
+    background: #222;
+    color: #fff;
+}
+
+.sidebar a.active {
+    background: #ffffff15;
+    color: #fff;
+    border-left: 4px solid #00c3ff;
+}
+
+/* Content */
+.content {
+    margin-left: 270px;
+    padding: 30px;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+/* Dashboard cards */
+.cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.premium-card {
+    background: white;
+    padding: 25px;
+    width: 230px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(191, 7, 7, 0.1);
+    transition: 0.2s;
+}
+
+.premium-card:hover {
+    transform: translateY(-5px);
+}
+
+.premium-card h3 {
+    margin-bottom: 10px;
+    color: #b61c1c;
+}
+
+.premium-card p {
+    font-size: 24px;
+    font-weight: bold;
+    color: #00b7ff;
+}
+
+/* Form */
+.premium-form {
+    background: white;
+    width: 450px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(224, 28, 28, 0.1);
+}
+
+.premium-form input,
+.premium-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.btn {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    background: #00b7ff;
+    border: none;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.btn:hover {
+    background: #009bd6;
+}
+
+/* Table */
+.product-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+.product-table th {
+    background: #cd1616;
+    padding: 14px;
+    color: white;
+}
+
+.product-table td {
+    padding: 14px;
+    border-bottom: 1px Bold #eee;
+}
+
+.delete {
+    padding: 8px 16px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.status.success {
+    color: green;
+    font-weight: bold;
+}
+
+.status.pending {
+    color: orange;
+    font-weight: bold;
+}
+
+.status.cancled {
+    color: red;
+    font-weight:bold ;
+}

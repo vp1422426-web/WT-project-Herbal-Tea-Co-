@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2 class="brand">Store Admin</h2>
+    <a href="admin-dashboard.html" class="active">Dashboard</a>
+    <a href="add-product.html">Add Products</a>
+    <a href="view-products.html">View Products</a>
+    <a href="accounts.html">Accounts</a>
+    <a href="logout.html">Logout</a>
+</div>
+
+<div class="content">
+    <h1>Dashboard Overview</h1>
+
+    <div class="cards">
+        <div class="card premium-card">
+            <h3>Total Products</h3>
+            <p>120</p>
+        </div>
+
+        <div class="card premium-card">
+            <h3>Total Users</h3>
+            <p>45</p>
+        </div>
+
+        <div class="card premium-card">
+            <h3>Orders Today</h3>
+            <p>18</p>
+        </div>
+
+        <div class="card premium-card">
+            <h3>Revenue</h3>
+            <p>₹12,560</p>
+        </div>
+    </div>
+
+    <h2>Recent Orders</h2>
+    <table class="product-table">
+        <tr>
+            <th>Order ID</th>
+            <th>User</th>
+            <th>Product</th>
+            <th>Amount</th>
+            <th>Status</th>
+        </tr>
+
+        <tr>
+            <td>#1023</td>
+            <td>Rohit Sharma</td>
+            <td>tulisi tea</td>
+            <td>₹169</td>
+            <td class="status success">Delivered</td>
+        </tr>
+
+        <tr>
+            <td>#1024</td>
+            <td>darshan</td>
+            <td>lemon_detox</td>
+            <td>₹299</td>
+            <td class="status pending">Pending</td>
+        </tr>
+
+        <tr>
+            <td>#1025</td>
+            <td>Madhu</td>
+            <td>organic green tea</td>
+            <td>₹149</td>
+            <td class="status pending">cancled</td>
+        </tr>
+
+        <tr>
+            <td>#1026</td>
+            <td>Preetham</td>
+            <td>ginger_immunity</td>
+            <td>₹199</td>
+            <td class="status pending">Pending</td>
+        </tr>
+    </table>
+
+</div>
+</body>
+</html>

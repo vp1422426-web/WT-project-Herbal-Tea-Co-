@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Checkout</title><link rel="stylesheet" href="assets/css/style.css"/></head><body>
+<header class="header">
+  <div class="container top">
+    <div class="brand">
+      <div class="logo-svg" aria-hidden="true">
+        <!-- SVG logo -->
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="24" rx="6" fill="white" opacity="0.06"/>
+          <path d="M6 14c1.5-3 5-4 8-4" stroke="white" stroke-opacity="0.9" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="12" cy="8" r="3" fill="white" opacity="0.9"/>
+        </svg>
+      </div>
+      Herbal Tea & Co
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="cart.html">Cart <span class="cart-count">0</span></a>
+      <a href="login.html" class="cta">Login</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h2>Checkout</h2>
+  <div style="display:grid;grid-template-columns:1fr 360px;gap:20px">
+    <div class="card form-card">
+      <form id="checkout-form">
+        <label>Name</label><input class="input" name="name" required />
+        <label>Address</label><input class="input" name="address" required />
+        <label>Phone</label><input class="input" name="phone" />
+        <label>Payment Method</label>
+        <select class="input" name="method">
+          <option>UPI</option><option>Credit / Debit Card</option><option>Netbanking</option><option>Cash on Delivery</option>
+        </select>
+        <div style="margin-top:12px"><button class="btn" type="submit">Place Order</button></div>
+      </form>
+    </div>
+
+    <div class="card checkout-summary">
+      <h3>Order Summary</h3>
+      <div id="checkout-items">Loading cart...</div>
+      <div style="margin-top:12px"><strong>Total:</strong> <span id="checkout-total">₹0</span></div>
+    </div>
+  </div>
+</main>
+<script src="assets/js/main.js"></script>
+<script>
+// render checkout summary from cart
+function renderCheckoutSummary(){
+  const cart = JSON.parse(localStorage.getItem('htc_cart_v1')||'[]');
+  const el = document.getElementById('checkout-items');
+  const totalEl = document.getElementById('checkout-total');
+  if(!el) return;
+  if(cart.length===0){ el.innerHTML = '<p class="muted">Your cart is empty.</p>'; totalEl.textContent='₹0'; return; }
+  el.innerHTML = '<ul>'+cart.map(i=>`<li>${i.name} x ${i.qty} — ₹${i.price*i.qty}</li>`).join('')+'</ul>';
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  totalEl.textContent = '₹'+total;
+}
+document.addEventListener('DOMContentLoaded', renderCheckoutSummary);
+</script>
+
+<footer class="footer">
+  <div class="container">
+    <div style="max-width:900px;margin:0 auto">
+      <strong>Herbal Tea & Co</strong> — Handcrafted organic blends made with care. <br/>
+      © 2025 Herbal Tea & Co — All rights reserved.
+    </div>
+  </div>
+</footer>
+</body></html>
